@@ -17,7 +17,7 @@ source "$src/lib/common.sh"
 step() { echo "install: $*"; }
 
 # -- the machine (first run only) -------------------------------------------------
-if ! swapon --show=NAME --noheadings | grep -q .; then
+if [[ -z "$(swapon --show=NAME --noheadings)" ]]; then
   # Small instances have no swap; 1 GB keeps an image pull or a spike from OOM-killing bots.
   step "adding 1 GB swap"
   fallocate -l 1G /swapfile && chmod 600 /swapfile && mkswap /swapfile >/dev/null && swapon /swapfile

@@ -52,7 +52,8 @@ bot_compose "$bot" up -d --remove-orphans
 cid="$(bot_compose "$bot" ps -q bot)"
 [[ -n "$cid" ]] || die "$bot: no container after up"
 since="$(docker inspect -f '{{.State.StartedAt}}' "$cid")"
-ready() { docker logs --since "$since" "$cid" 2>&1 | grep -m1 'botbase: ready as'; }
+# Not a pipe: under pipefail, grep -m1 exiting early can fail `docker logs` with SIGPIPE.
+ready() { grep -m1 'botbase: ready as' < <(docker logs --since "$since" "$cid" 2>&1); }
 for _ in $(seq 60); do
   ready >/dev/null && break
   # A crash loop won't come good; don't make CI wait the full 3 minutes for it.

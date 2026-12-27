@@ -64,8 +64,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `version_path_separator`, silencing a `DeprecationWarning` on every Alembic command.
   The `[db]` extra now needs `alembic>=1.16`.
 
+- `host/`: `deploy`'s health check could report a healthy bot as failed when `grep -m1`
+  exited before `docker logs` finished writing (SIGPIPE under `pipefail`).
+  `install.sh`'s swap check had the same race.
+
 ### Changed
 
+- Bumped `ruff` to 0.17.8, `ty` to 1.5.0 (its first stable series), `setup-uv` to
+  v10.4.2 and `uv-pre-commit` to 0.14.0 (repo + template), and refreshed the lockfile.
 - `/dev` is now `guild_only`. Discord ignores `default_permissions` in DMs, so it
   was listed for everyone who DMed the bot (non-owners were still refused).
 - Bumped `ruff` to 0.17.4 and `ty` to 0.0.101 (repo + template) and refreshed the
