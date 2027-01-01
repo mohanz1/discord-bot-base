@@ -21,7 +21,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Template: `release.yml` builds and pushes the image after CI passes on `main` and
   deploys it through `host/`. The `Dockerfile` runs as uid 10001 and makes only
   `/app/data` writable.
-- Documentation site (mkdocs-material) — getting started, architecture,
+- Documentation site — getting started, architecture,
   configuration, extension guide, recipes, CLI, deployment, and an auto-generated
   API reference. Built with `--strict` in CI and deployed to GitHub Pages on
   push to `main`.
@@ -70,6 +70,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The documentation site is built with Zensical instead of mkdocs-material, which reaches
+  end of life on 2027-05-05. It reads the same `mkdocs.yml`.
 - Bumped `ruff` to 0.17.8, `ty` to 1.5.0 (its first stable series), `setup-uv` to
   v10.4.2 and `uv-pre-commit` to 0.14.0 (repo + template), and refreshed the lockfile.
 - `/dev` is now `guild_only`. Discord ignores `default_permissions` in DMs, so it

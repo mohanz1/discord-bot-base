@@ -37,7 +37,7 @@ src/botbase/
   ext/           meta, help, errors, admin — built-in extensions, each disable-able
 alembic/         reference async env.py + alembic.ini (no versions)
 tests/           116 tests; fixtures in tests/conftest.py
-docs/            mkdocs-material site (published to GitHub Pages)
+docs/            Zensical site, configured in mkdocs.yml (published to GitHub Pages)
 ```
 
 Read `docs/architecture.md` before making structural changes.

@@ -62,7 +62,7 @@ def spelling(session: nox.Session) -> None:
 @nox.session
 def docs(session: nox.Session) -> None:
     """Build the documentation site (strict — warnings fail)."""
-    _uv_run(session, "mkdocs", "build", "--strict", *session.posargs)
+    _uv_run(session, "zensical", "build", "--clean", "--strict", *session.posargs)
 
 
 @nox.session
